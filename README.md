@@ -1,2 +1,2 @@
-# TSA-Group4-Monthy-retail-sale
-Forecasting retail sale using time series analysis
+# TSA-Group4-French-bakery-daily-sale-forcasting
+Forecasting bakery sale using time series analysis
