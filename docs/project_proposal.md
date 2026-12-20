@@ -13,6 +13,25 @@
 - **Team roles and next steps:** Roles in README team table. Next (A3.2): decide closed-day treatment, build the preparation workflow, implement the seasonal naive baseline and one more model, compare on validation.
 - **Repository URL:** https://github.com/tika4560789-cyber/TSA-Group4-French-bakery-daily-sale-forcasting
 
+
+## Proposal summary (format of the Guide v9 worked example)
+| Proposal field | Group 4 response |
+|---|---|
+| Problem and intended user | A French bakery manager needs an estimate of next week's daily revenue to plan the ingredient budget, staff hours and cash flow. |
+| Target and unit | Daily revenue = sum of `Quantity × unit_price` per day, returns netted (€/day). |
+| Frequency and time index | Daily observations, indexed by calendar date. |
+| Forecast horizon | 7 days ahead (days 1–7); a new forecast is issued each week. |
+| Data suitability | Kaggle "French Bakery Daily Sales": 234,005 transactions, 2 Jan 2021 – 30 Sep 2022, 600 trading days. Checked: no missing values, no duplicate dates after aggregation, 37 closed days (mostly Wednesdays), 1,295 returns, prices rose ~4% in 2022 Q1 and Q3. Licence: [verify]. |
+| Initial exploration | Training-period time plot, weekday profile, ACF (peaks at lags 7, 14, 21, 28) and ADF test (p ≈ 0.09). Strong weekly pattern (Sunday highest) and summer peak (seen once). |
+| Tentative models | Seasonal naive (period 7) baseline; SES and Holt-Winters with weekly seasonality if suitable; SARIMA after it is taught if seasonal evidence supports it. |
+| Decision use and limitation | One input for weekly budget and staffing, not a guarantee of revenue. Price changes, holidays, weather and events are not modelled; yearly seasonality is based on one summer. |
+
+## Questions to answer before committing to the dataset
+- **Genuine time index and numerical target? Frequency suits the decision?** Yes. Every transaction has a date and time; revenue is numeric (`Quantity × unit_price`). Daily totals match weekly planning of daily budget and staff.
+- **Can we legally use and share the data?** [Group: check the licence on the Kaggle page.] If redistribution is not allowed, the CSV stays out of Git and `data/README.md` gives retrieval steps.
+- **Enough history for training and comparison on unseen periods?** Yes for a 7-day horizon: ~90 weekly cycles. Train 515 days; validation and test 61 days each (≈8 forecast weeks each). Yearly seasonality is limited (one summer in training).
+- **Missing periods, duplicates and units understood? Preprocessing assumptions?** Closed days are treated as closed, not missing; 1,210 identical rows are assumed genuine (kept, flagged); returns are netted; prices are parsed from French text format to €. The closed-day treatment for modelling is decided in notebook 02.
+
 ## Topic registration (17 Dec)
 - Preferred topic and category: French bakery daily sales forecasting — Retail and e-commerce
 - Preferred dataset link: https://www.kaggle.com/datasets/matthieugimbert/french-bakery-daily-sales *(verify)*
