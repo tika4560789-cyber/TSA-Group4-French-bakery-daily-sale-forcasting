@@ -1,7 +1,8 @@
 # A3.1 — Project proposal
-- **Group and team members:** Group 4 — [Member 1], [Member 2], [Member 3], [Member 4] *(fill in)*
+- **Group and team members:** Group 4 — Kim Sopheak (Leader), Malin Mutika, Sopheak Phalka, Neth Sreyim, Chhorn Roththida
 - **Project title:** French Bakery Daily Sales Forecasting
-- **Problem and intended decision-maker:** The manager of a French bakery must plan the coming week's spending (ingredient budget, staff hours) and cash flow before knowing how much money will come in. Products are perishable: over-estimating revenue leads to waste and excess staff cost, under-estimating leads to stock-outs and lost sales.
+- **Problem statement:** The French bakery must commit to next week’s ingredient purchases, production, staffing, and cash plan before demand and revenue are known. Because products are perishable and costs are paid before revenue arrives, over-forecasting causes waste and excess staff cost, while under-forecasting causes stock-outs, lost sales, and liquidity strain. The bakery therefore needs a short-horizon forecast of weekly demand and revenue to support these advance decisions under asymmetric over- and under-planning costs.
+- **Intended decision-maker:** The intended user is the bakery owner, finance planner or the manager of a French bakery- who responsible and plan the coming week's spending (ingredient budget, staff hours) and cash flow before knowing how much money will come in. These users need a decision-oriented forecast and uncertainty range for the coming week to set ingredient budgets, authorize staff hours, plan production, and arrange cash before revenue arrives, using the forecast alongside supplier deadlines, perishability constraints, and risk tolerance.
 - **Why a forecast is useful:** Spending is committed days before revenue arrives, so planning depends on future revenue. Revenue follows regular weekly and seasonal patterns that can be learned from history. A forecast is actionable if its error (€) is clearly smaller than the simple rule "same weekday last week", enough to change budget and staffing decisions.
 - **Target variable and units:** Daily revenue = sum of `Quantity × unit_price` per day (returns reduce revenue). Unit: **€/day**.
 - **Time index and frequency:** Calendar date, daily.
@@ -12,6 +13,7 @@
 - **Tentative baseline and model candidates (revise as you learn):** Baseline: seasonal naive (period 7). Candidates: SES, then Holt-Winters with weekly seasonality if taught; SARIMA later if suitable.
 - **Team roles and next steps:** Roles in README team table. Next (A3.2): decide closed-day treatment, build the preparation workflow, implement the seasonal naive baseline and one more model, compare on validation.
 - **Repository URL:** https://github.com/tika4560789-cyber/TSA-Group4-French-bakery-daily-sale-forcasting
+- **What makes it actionable:**The forecast is actionable if it is produced before supplier ordering and shift-scheduling deadlines and provides both a point forecast and an uncertainty range, so the planner can set appropriate safety stock, staffing, and cash buffers using cost-aware thresholds rather than relying on a single guess.
 
 
 ## Proposal summary (format of the Guide v9 worked example)
@@ -32,29 +34,3 @@
 - **Enough history for training and comparison on unseen periods?** Yes for a 7-day horizon: ~90 weekly cycles. Train 515 days; validation and test 61 days each (≈8 forecast weeks each). Yearly seasonality is limited (one summer in training).
 - **Missing periods, duplicates and units understood? Preprocessing assumptions?** Closed days are treated as closed, not missing; 1,210 identical rows are assumed genuine (kept, flagged); returns are netted; prices are parsed from French text format to €. The closed-day treatment for modelling is decided in notebook 02.
 
-## Topic registration (17 Dec)
-- Preferred topic and category: French bakery daily sales forecasting — Retail and e-commerce
-- Preferred dataset link: https://www.kaggle.com/datasets/matthieugimbert/french-bakery-daily-sales *(verify)*
-- Alternative topic, category and dataset link: [fill in what your group registered]
-- Target / frequency / horizon / intended decision for each: Preferred: daily revenue (€) / daily / 7 days / weekly budget, staffing and cash-flow planning. Alternative: [fill in]
-- Duplicate check (registration list): [fill in]
-- Approval status: Pending / Approved / Revise *(keep one)*
-- Final test dates reserved before model-selection EDA: **Train 2021-01-02 → 2022-05-31; Validation 2022-06-01 → 2022-07-31; Test 2022-08-01 → 2022-09-30**
-
-## Topic suggestions (Guide v9)
-| Category | Example targets |
-|---|---|
-| Agricultural markets | Rice, cassava, pepper or vegetable prices |
-| Crop production | Harvest volume or crop yield |
-| Weather and climate | Temperature, rainfall, humidity |
-| Smart farming and irrigation | Soil moisture, irrigation demand, greenhouse temperature |
-| Energy | Electricity demand, solar generation, building power |
-| Water resources | Water consumption, river level, reservoir inflow |
-| Retail and e-commerce | Sales, demand, order volume |
-| Transportation | Traffic counts, bus ridership, passenger volume |
-| Environment | PM2.5, air quality index, waste collection |
-| Tourism and hospitality | Visitor arrivals, hotel occupancy |
-| Finance and economics | Exchange rates, inflation index, commodity prices |
-| Public services and health | Permitted aggregate clinic visits or service demand |
-
-Other suitable topics are welcome. Maximum two groups per category; no substantially identical dataset, target and objective combinations. Submit preferred and alternative topics by 17 Dec via the lecturer-announced registration channel. Target approval: 18 Dec. Pending groups may inspect data and set up GitHub, but should not finalize topic or models until approval. If still pending at A3.1, submit the best candidate and flag its status.
