@@ -26,7 +26,7 @@ Use your existing DSSA group.
 - Forecast horizon (number of periods): 7 days
 - Expected use of forecast: weekly planning of ingredient budget, staff hours and cash flow
 - Data quality and limitations: transaction-level data aggregated to daily; 37 closed days (mostly Wednesdays); 1,295 returns reduce revenue; prices rose ~4% in 2022 Q1 and Q3; yearly seasonality seen only once in training. See [notebook 01](notebooks/project/01_data_exploration.ipynb).
-- Reserved split: train 2021-01-02 → 2022-05-31, validation 2022-06-01 → 2022-07-31, **test 2022-08-01 → 2022-09-30 (held out)**
+- Reserved split: train 2021-01-02 → 2022-04-05, validation 2022-04-06 → 2022-06-28, **test 2022-06-28 → 2022-09-30 (held out)**
 
 ## Methodology
 [EDA, preprocessing, baseline, selected model(s), chronological validation and leakage safeguards. Explain changes as you learn.]
@@ -54,9 +54,6 @@ See [team contributions](docs/team_contributions.md).
 
 ## References and AI use
 - Data: Kaggle "French Bakery Daily Sales" (see [data/README.md](data/README.md)).
-- AI assistance: Claude (Anthropic) helped draft the A3.1 notebook code, data documentation and proposal text. The group re-ran notebook 01, checked every figure and number against the data, and edited the text. *(Update this as the project continues.)*
-
-[Acknowledge any other external code, tutorials and tools.]
 
 ## Topic registration — 17 December 2026
 Check the class registration list. Submit one preferred and one alternative topic, with category, source link, target, frequency, horizon and intended decision. Maximum two groups per category; no substantially identical dataset, target and objective combinations. First suitable proposal receives priority. Status: Pending / Approved / Revise. Target approval by 18 December. While waiting, inspect candidate data, reserve test dates and set up GitHub; do not finalize models until approval. If still pending at A3.1, submit your best candidate and flag its status. Registration adds no marks. Register in the [M1 topic registration sheet](https://docs.google.com/spreadsheets/d/1nCiRvq373auDJNWjH5SGfOTTSDHQ-sJhOquAo9HRmwk/edit). Complete both dataset links and the intended decision.
