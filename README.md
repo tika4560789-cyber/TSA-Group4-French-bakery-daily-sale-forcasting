@@ -13,10 +13,11 @@ A French bakery manager must plan each week's ingredient budget, staff hours and
 Use your existing DSSA group.
 | Name | GitHub username | Primary responsibility |
 |---|---|---|
-| [Member 1] | [username] | Project lead, README and proposal |
-| [Member 2] | [username] | Data audit and data documentation |
-| [Member 3] | [username] | Exploratory analysis and figures |
-| [Member 4] | [username] | Modelling plan and contribution log |
+| Malin Mutika | tika4560789-cyber | Project lead and proposal |
+| Chhorn Roththida | roththidachhorn-byte | Data audit and data documentation |
+| Sopheak Phalka | phalaka | EDA & data preparation |
+| Kim Sopheak | kimsopheak767-star | Baselines & modelling |
+| Neth Sreynim | sreynimneth30-eng | Evaluation & final forecast |
 
 ## Data and forecasting task
 - Source, licence and access date: Kaggle "French Bakery Daily Sales" (`Bakery sales.csv`); licence and access date in [data/README.md](data/README.md)
